@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmonia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand">Harmonia</div>
+  <label>Tonica <select id="tonic"></select></label>
+  <label>Modo <select id="mode"></select></label>
+  <div id="scaleNotes" class="scale-notes" title="Note della scala"></div>
+  <label class="slider" title="Quanto lontano dalla tonalità e dalle mosse ovvie">Prevedibile
+    <input type="range" id="strange" min="0" max="100"> Strano</label>
+  <label class="slider" title="Preferenza per accordi più consonanti o più tesi">Consonante
+    <input type="range" id="dis" min="0" max="100"> Dissonante</label>
+  <label>Rami <select id="nbr"></select></label>
+</header>
+<div id="styles" class="styles"></div>
+<main>
+  <section id="stage"></section>
+  <aside id="side"></aside>
+</main>
+<footer id="bar">
+  <div class="transport">
+    <button id="play" class="primary" title="Spazio">▶ Play</button>
+    <label class="chk"><input type="checkbox" id="loop"> Loop</label>
+    <label class="chk"><input type="checkbox" id="metro"> Metronomo</label>
+    <label title="BPM riferiti alla semiminima">BPM <input type="number" id="bpm" min="30" max="300" step="1"></label>
+    <label>Tempo <input type="number" id="num" min="1" max="32"> / <select id="den"><option>2</option><option>4</option><option>8</option><option>16</option></select></label>
+    <label title="Raggruppamento degli accenti, es. 2+2+3 per 7/8. Vuoto = solo il primo tempo">Accenti <input type="text" id="grouping" placeholder="es. 2+2+3" size="8"></label>
+    <span id="beatInd" class="beat-ind"></span>
+    <span class="spacer"></span>
+    <label>Suono <select id="timbre"><option value="pad">Pad</option><option value="pluck">Pizzico</option><option value="dist">Distorto</option></select></label>
+    <label>Attacco <select id="retrig"><option value="hold">Sostenuto</option><option value="bar">Ogni battuta</option><option value="group">Ogni gruppo</option><option value="beat">Ogni tempo</option></select></label>
+    <button id="undo" title="Ctrl+Z">↶</button>
+    <button id="copy">Copia</button>
+    <button id="midi">MIDI</button>
+    <button id="clear">Svuota</button>
+  </div>
+  <div id="prog" class="prog"></div>
+</footer>
+
+<dialog id="dlg">
+  <form method="dialog" class="dlg-inner">
+    <h3>Aggiungi accordo</h3>
+    <p class="muted">Scrivi un nome (<code>Am7</code>, <code>F#m7b5</code>, <code>C/E</code>, <code>Dsus2</code>, <code>G7#9</code>) oppure le note separate da spazio (<code>E G B D#</code>: la prima è il basso). Puoi anche cliccare la tastiera.</p>
+    <input type="text" id="dlgInput" autocomplete="off" placeholder="Nome o note…">
+    <div id="dlgPiano" class="piano"></div>
+    <div id="dlgResults" class="results"></div>
+    <div class="dlg-actions"><button value="cancel">Chiudi</button></div>
+  </form>
+</dialog>
+
+<script src="js/theory.js"></script>
+<script src="js/styles.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
